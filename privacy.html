@@ -1,20 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>Privacy Policy</h1><p class="muted">Last updated: <span id="date"></span></p>
-<p>This privacy policy applies to the Android apps (<b class="apps">our apps</b>) made by <b class="dev">the developer</b> ("we"). Our apps are free games.</p>
-<h2>Information we collect</h2>
-<p>We do not ask for your name, email, phone number or any account. Your game progress (levels, coins, settings) is saved only on your device.</p>
-<h2>Advertising (Google AdMob)</h2>
-<p>Our apps show ads from Google AdMob. Google may collect and use information such as your device's advertising ID, IP address, approximate location, device information and how you interact with ads, to show ads, measure them and prevent fraud. Learn more: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. You can reset or delete your advertising ID or opt out of personalised ads in your Android settings (Settings &gt; Google &gt; Ads / Privacy &gt; Ads). Users in the EEA, UK and Switzerland are asked for consent before personalised ads are shown.</p>
-<h2>Third-party services</h2><ul><li><a href="https://policies.google.com/privacy">Google Play Services</a></li><li><a href="https://support.google.com/admob/answer/6128543">Google AdMob</a></li></ul>
-<h2>Children</h2><p>Our apps are not directed at children under 13, and we do not knowingly collect personal information from children.</p>
-<h2>Data deletion</h2><p>All game data is stored on your device. Uninstalling the app deletes it. For any question, email us and we will reply.</p>
-<h2>Changes</h2><p>We may update this policy. Changes are posted on this page.</p>
-<h2>Contact</h2><p>Email: <a class="mail" href="#">email</a></p>
-<p><a href="index.html">Back</a></p></div>
-<script>
-document.getElementById('date').textContent=new Date(document.lastModified).toISOString().slice(0,10);
-fetch('site.json').then(r=>r.json()).then(s=>{document.querySelectorAll('.dev').forEach(e=>e.textContent=s.developerName);
-document.querySelectorAll('.apps').forEach(e=>e.textContent=s.apps.map(a=>a.name).join(', '));
-document.querySelectorAll('.mail').forEach(e=>{e.textContent=s.email;e.href='mailto:'+s.email})});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Color Sort Mania</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html" class="active">Privacy Policy</a>
+    </nav>
+
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <p class="muted">Last updated: <span id="date">2026-12-11</span></p>
+      <p>This Privacy Policy applies to the Android game <strong>Color Sort Mania</strong> (package <code>com.colorsortmania.game</code>) published by <strong class="dev">Rangholiya Nikunj</strong> ("we", "us").</p>
+
+      <h2>1. Information Stored on Your Device</h2>
+      <p>Color Sort Mania does not require you to create an account, and we do not operate a developer server that collects your name, email address, or personal profile. Your game progress—including current levels, stars earned, coin balance, unlocked and selected skins, daily reward date, and audio/haptic/color-blind settings—is stored locally on your device.</p>
+
+      <h2>2. Advertising (Google AdMob)</h2>
+      <p>To keep the game free, Color Sort Mania uses the <strong>Google AdMob SDK</strong> to display Banner, Interstitial, Rewarded, and App Open advertisements. When ads are enabled and an internet connection is available, Google and its advertising partners may automatically collect and process device identifiers (such as the Android Advertising ID), IP address, approximate location, device/OS information, and ad interaction events to deliver, measure, and prevent fraud on advertisements.</p>
+      <p>Learn more about how Google uses data from apps that use its services: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Partner Sites Policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+
+      <h2>3. Consent &amp; Privacy Choices (Google UMP)</h2>
+      <p>For users in the European Economic Area (EEA), the UK, and applicable US states, Color Sort Mania uses Google's User Messaging Platform (UMP) to request your advertising consent before initializing ads. Where required, you can update or withdraw your consent at any time using the <strong>Privacy &amp; Ad Consent</strong> option inside the game's Settings menu, or manage ad personalization in your Android device settings (<em>Settings &gt; Google &gt; Ads</em>).</p>
+
+      <h2>4. Target Audience &amp; Children's Privacy</h2>
+      <p>Color Sort Mania is intended for a general audience (ages 13 and older) and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>Because game progress is saved only on your device, clearing the app's storage or uninstalling Color Sort Mania permanently deletes your local game data.</p>
+
+      <h2>6. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Any updates will be posted on this page with an updated revision date.</p>
+
+      <h2>7. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy, please contact us at <a class="mail" href="mailto:rangholiyanikunj@gmail.com">rangholiyanikunj@gmail.com</a>.</p>
+    </div>
+
+    <footer class="footer muted">
+      <div>&copy; <span id="year"></span> <span class="dev">Rangholiya Nikunj</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <span>&bull;</span>
+        <a href="support.html">Support</a>
+        <span>&bull;</span>
+        <a href="app-ads.txt">app-ads.txt</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    fetch('site.json').then(r => r.json()).then(s => {
+      document.querySelectorAll('.dev').forEach(e => e.textContent = s.developerName);
+      document.querySelectorAll('.mail').forEach(e => { e.textContent = s.email; e.href = 'mailto:' + s.email; });
+    }).catch(() => {});
+  </script>
+</body>
+</html>

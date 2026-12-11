@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support &amp; Contact — Color Sort Mania</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav">
+      <a href="index.html">Home</a>
+      <a href="support.html" class="active">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+
+    <div class="card">
+      <h1>Support &amp; Contact</h1>
+      <p class="muted">Need help with <strong>Color Sort Mania</strong>? Find quick answers below or email the developer directly.</p>
+
+      <h2>Developer Contact</h2>
+      <p><strong>Developer:</strong> <span class="dev">Rangholiya Nikunj</span><br>
+      <strong>Email:</strong> <a class="mail" href="mailto:rangholiyanikunj@gmail.com">rangholiyanikunj@gmail.com</a></p>
+      <p class="muted">When reporting a bug, please include your Android device model, the game mode (Classic, Water, Mystery, or Time Rush), and your current level number.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <ul class="features-list">
+        <li><strong>Can I play offline?</strong> Yes! All 4 modes and 1,000+ levels per mode work 100% offline.</li>
+        <li><strong>How do I turn on Color-Blind Symbols?</strong> Tap the Settings gear icon on the Home screen and toggle <em>Color-Blind Symbols</em> ON.</li>
+        <li><strong>Where is my progress saved?</strong> Your levels, stars, coins, and skins are saved locally on your device.</li>
+        <li><strong>How do I change my ad privacy choices?</strong> Open Settings inside the game and tap <em>Privacy &amp; Ad Consent</em> (shown in eligible regions).</li>
+      </ul>
+    </div>
+
+    <footer class="footer muted">
+      <div>&copy; <span id="year"></span> <span class="dev">Rangholiya Nikunj</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <span>&bull;</span>
+        <a href="privacy.html">Privacy Policy</a>
+        <span>&bull;</span>
+        <a href="app-ads.txt">app-ads.txt</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    fetch('site.json').then(r => r.json()).then(s => {
+      document.querySelectorAll('.dev').forEach(e => e.textContent = s.developerName);
+      document.querySelectorAll('.mail').forEach(e => { e.textContent = s.email; e.href = 'mailto:' + s.email; });
+    }).catch(() => {});
+  </script>
+</body>
+</html>

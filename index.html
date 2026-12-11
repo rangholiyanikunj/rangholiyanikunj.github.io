@@ -1,9 +1,99 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Games</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1 id="dev">Games</h1><p class="muted">Free, fun puzzle games for Android.</p><div id="apps"></div>
-<footer class="muted"><a href="privacy.html">Privacy Policy</a> · Contact: <span id="mail"></span></footer></div>
-<script>
-fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
-document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
-(a.playUrl?`<a class="btn" href="${a.playUrl}">Get it on Google Play</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Sort Mania — Relaxing Android Puzzle Game</title>
+  <meta name="description" content="Color Sort Mania is a free, offline Android puzzle game with 4 game modes (Classic, Water Sort, Mystery, Time Rush) and 8 visual skins.">
+  <meta property="og:title" content="Color Sort Mania — Android Puzzle Game">
+  <meta property="og:description" content="Sort colors, relax, and challenge your brain across 4 modes and 8 stunning skins.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav">
+      <a href="index.html" class="active">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+    <header class="hero">
+      <img src="icon.png" alt="Color Sort Mania Icon" class="hero-icon">
+      <h1 id="game-title">Color Sort Mania</h1>
+      <p class="subtitle">A crisp, 100% offline color-sorting puzzle game with 4 modes, 8 skins, and 1,000+ solvable levels.</p>
+      <div id="apps" class="cta-row"></div>
+    </header>
+
+    <section class="section">
+      <h2>4 Exciting Game Modes</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Classic Ball Sort</h3>
+          <p class="muted">Sort glossy marbles or candy pop balls into matching tubes. Simple to learn, endlessly satisfying.</p>
+          <span class="tag">Skins: Glossy Marbles &bull; Candy Pop</span>
+        </div>
+        <div class="card">
+          <h3>Water Sort</h3>
+          <p class="muted">Tilt and pour vibrant liquid layers between test tubes and juice glasses with smooth wave physics.</p>
+          <span class="tag">Skins: Neon Lab &bull; Fresh Juice</span>
+        </div>
+        <div class="card">
+          <h3>Mystery Sort</h3>
+          <p class="muted">Only the top item is visible! Uncover hidden "?" gems and galaxy orbs as you clear layers.</p>
+          <span class="tag">Skins: Royal Gems &bull; Galaxy Orbs</span>
+        </div>
+        <div class="card">
+          <h3>Time Rush</h3>
+          <p class="muted">Race the clock! Complete tubes quickly to earn +3s time bonuses and stack fast combos.</p>
+          <span class="tag">Skins: Arcade Neon &bull; Gold Rush</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Key Features</h2>
+      <div class="card">
+        <ul class="features-list">
+          <li><strong>100% Offline Gameplay:</strong> Play anywhere with zero internet required.</li>
+          <li><strong>Guaranteed Solvable Levels:</strong> Every puzzle is verified by a built-in solver.</li>
+          <li><strong>Color-Blind Friendly:</strong> Optional unique symbols on every color.</li>
+          <li><strong>Helpful Power-Ups:</strong> Smart Hints, Undo moves, and +1 Extra Tube.</li>
+          <li><strong>Daily Rewards &amp; Stars:</strong> Earn coins to unlock all 8 visual skins.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer muted">
+      <div>&copy; <span id="year"></span> <span id="dev">Color Sort Mania</span></div>
+      <div class="footer-links">
+        <a href="support.html">Support</a>
+        <span>&bull;</span>
+        <a href="privacy.html">Privacy Policy</a>
+        <span>&bull;</span>
+        <a href="app-ads.txt">app-ads.txt</a>
+        <span>&bull;</span>
+        <span>Contact: <a id="mail" href="#"></a></span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    fetch('site.json')
+      .then(r => r.json())
+      .then(s => {
+        document.getElementById('dev').textContent = s.developerName;
+        const mailEl = document.getElementById('mail');
+        mailEl.textContent = s.email;
+        mailEl.href = 'mailto:' + s.email;
+        document.getElementById('apps').innerHTML = s.apps.map(a =>
+          a.playUrl
+            ? `<a class="btn" href="${a.playUrl}" target="_blank" rel="noopener">Get ${a.name} on Google Play</a>`
+            : `<span class="btn btn-soon">Coming Soon on Google Play</span>`
+        ).join('');
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
